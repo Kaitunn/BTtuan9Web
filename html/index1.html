@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Danh sách tour – Du lịch Việt</title>
+
+  <!-- Bootstrap 5 + jQuery (CDN, dùng được ngay) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body{background:#f7fbff}
+    .table thead th{background:#0d6efd;color:#fff}
+  </style>
+</head>
+<body>
+  <div class="container mt-3">
+    <div class="row mb-3">
+      <div class="col-12">
+        <img class="w-100 rounded" src="../img/banner-5.png" alt="banner">
+      </div>
+    </div>
+
+    <!-- menu -->
+    <div class="row mb-3">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#">Đăng nhập</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#tourModal">Mở tour mới</a></li>
+      </ul>
+    </div>
+
+    <h5 class="text-center text-primary mb-2">DANH SÁCH TOUR - DU LỊCH VIỆT</h5>
+
+    <!-- bảng -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle" id="tblTour">
+        <thead>
+          <tr>
+            <th style="width:60px">STT</th>
+            <th>Mã tour</th>
+            <th>Hành trình</th>
+            <th>Ngày khởi hành</th>
+            <th>Thời gian</th>
+            <th>Giá tour</th>
+            <th>Ảnh đại diện</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>HNI-HCM-08-2018</td>
+            <td>Hà Nội - Hồ Chí Minh 4 ngày 3 đêm</td>
+            <td>2018-06-08</td>
+            <td>4 ngày 3 đêm</td>
+            <td>9,500,000</td>
+            <td>HCM.jpg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="tourModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-bg-dark text-center py-2">
+          <h6 class="modal-title">THÔNG TIN TOUR</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="frmTour" novalidate>
+            <!-- Mã tour -->
+            <div class="mb-3 row">
+              <label class="col-4 col-form-label" for="maTour">Mã tour <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <input id="maTour" class="form-control" placeholder="VD: HNI-HCM-08-2025" required>
+              </div>
+              <div class="invalid-feedback">Mã tour phải theo mẫu <b>XXX-XXX-mm-yyyy</b>.</div>
+            </div>
+
+            <!-- Hành trình -->
+            <div class="mb-3 row">
+              <label class="col-4 col-form-label" for="hanhTrinh">Hành trình <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <input id="hanhTrinh" class="form-control" placeholder="VD: Hà Nội - Huế - Đà Nẵng 5 ngày 4 đêm" required>
+              </div>
+              <div class="invalid-feedback">Hành trình là bắt buộc.</div>
+            </div>
+
+            <!-- Ngày khởi hành -->
+            <div class="mb-3 row">
+              <label class="col-4 col-form-label" for="ngayKhoiHanh">Ngày khởi hành <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <input type="date" id="ngayKhoiHanh" class="form-control" required>
+              </div>
+              <div class="invalid-feedback">Ngày khởi hành phải từ hôm nay + 30 ngày trở lên.</div>
+            </div>
+
+            <!-- Thời gian -->
+            <div class="mb-3 row">
+              <label class="col-4 col-form-label" for="thoiGian">Thời gian <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <input id="thoiGian" class="form-control" placeholder="VD: 5 ngày 4 đêm" required>
+              </div>
+              <div class="invalid-feedback">Thời gian là bắt buộc.</div>
+            </div>
+
+            <!-- Giá tour -->
+            <div class="mb-3 row">
+              <label class="col-4 col-form-label" for="giaTour">Giá tour <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <div class="input-group">
+                  <input type="number" id="giaTour" class="form-control" min="1" step="1000" placeholder="VD: 9500000" required>
+                  <span class="input-group-text">VND</span>
+                </div>
+              </div>
+              <div class="invalid-feedback">Giá tour phải là số > 0.</div>
+            </div>
+
+            <!-- Ảnh đại diện -->
+            <div class="mb-1 row">
+              <label class="col-4 col-form-label" for="anhTour">Ảnh đại diện <span class="text-danger">*</span></label>
+              <div class="col-8">
+                <input type="file" id="anhTour" class="form-control" accept=".jpg,.jpeg,.png,.gif" required>
+              </div>
+              <div class="invalid-feedback">Ảnh phải thuộc .jpg, .png hoặc .gif.</div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" form="frmTour" class="btn btn-success">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT KIỂM TRA & THÊM DÒNG -->
+  <script>
+  $(function () {
+    const fmtVND = v => Number(v).toLocaleString('vi-VN');
+
+    // ---- chuẩn bị min-date = hôm nay + 30 ngày
+    const today = new Date();
+    const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30);
+    const pad = n => String(n).padStart(2, '0');
+    const minStr = `${minDate.getFullYear()}-${pad(minDate.getMonth()+1)}-${pad(minDate.getDate())}`;
+    $('#ngayKhoiHanh').attr('min', minStr);
+
+    // ---- helpers
+    function setInvalid($el, bad){
+      $el.toggleClass('is-invalid', !!bad);
+      $el.closest('.row').find('.invalid-feedback').toggleClass('d-block', !!bad);
+    }
+
+    function validMaTour(){
+      const $i = $('#maTour');
+      const ok = /^[A-Za-z]{3}-[A-Za-z]{3}-\d{2}-\d{4}$/.test($i.val().trim());
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validHanhTrinh(){
+      const $i = $('#hanhTrinh'); const ok = !!$i.val().trim();
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validNgay(){
+      const $i = $('#ngayKhoiHanh'); const v = $i.val();
+      let ok = false;
+      if(v){
+        const d = new Date(v);
+        ok = d >= new Date(minStr + 'T00:00:00');
+      }
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validThoiGian(){
+      const $i = $('#thoiGian'); const ok = !!$i.val().trim();
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validGia(){
+      const $i = $('#giaTour'); const val = Number($i.val());
+      const ok = !isNaN(val) && val > 0;
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validAnh(){
+      const $i = $('#anhTour'); const f = $i[0].files[0];
+      const ok = !!f && (/\.(jpe?g|png|gif)$/i.test(f.name));
+      setInvalid($i, !ok); return ok;
+    }
+
+    // re-validate
+    $('#maTour').on('blur', validMaTour);
+    $('#hanhTrinh').on('blur', validHanhTrinh);
+    $('#ngayKhoiHanh').on('change', validNgay);
+    $('#thoiGian').on('blur', validThoiGian);
+    $('#giaTour').on('input', validGia);
+    $('#anhTour').on('change', validAnh);
+
+    // submit
+    $('#frmTour').on('submit', function(e){
+      e.preventDefault();
+      const ok = [validMaTour(), validHanhTrinh(), validNgay(), validThoiGian(), validGia(), validAnh()].every(Boolean);
+      if(!ok) return;
+
+      const ma   = $('#maTour').val().trim();
+      const ht   = $('#hanhTrinh').val().trim();
+      const ngay = $('#ngayKhoiHanh').val();
+      const tg   = $('#thoiGian').val().trim();
+      const gia  = Number($('#giaTour').val());
+      const file = $('#anhTour')[0].files[0]?.name || '';
+
+      const $tbody = $('#tblTour tbody');
+      const stt = $tbody.children().length + 1;
+      $tbody.append(`
+        <tr>
+          <td>${stt}</td>
+          <td>${ma}</td>
+          <td>${ht}</td>
+          <td>${ngay}</td>
+          <td>${tg}</td>
+          <td>${fmtVND(gia)}</td>
+          <td>${file}</td>
+        </tr>
+      `);
+
+      // đóng modal + reset form
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('tourModal'));
+      modal.hide();
+      e.target.reset();
+      $(e.target).find('.is-invalid').removeClass('is-invalid');
+      $(e.target).find('.invalid-feedback').removeClass('d-block');
+      // đặt lại min cho input date (sau reset)
+      $('#ngayKhoiHanh').attr('min', minStr);
+    });
+  });
+  </script>
+</body>
+</html>

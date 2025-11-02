@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DANH SÁCH HỌC VIÊN ĐĂNG KÝ</title>
+
+  <!-- Bootstrap & jQuery -->
+  <link rel="stylesheet" href="../css/bootstrap.css">
+  <script src="../js/jquery-3.7.1.min (1).js"></script>
+  <script src="../js/bootstrap.js"></script>
+</head>
+
+<body>
+  <div class="container border border-1 mt-3 p-3">
+    <div class="row mb-3">
+      <div class="col-12">
+        <img src="../img/website.png" alt="" class="w-100">
+      </div>
+    </div>
+
+    <!-- Thanh menu -->
+    <div class="row mb-3">
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="#">Trang chủ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#myModal">Đăng ký</a></li>
+      </ul>
+    </div>
+
+    <!-- Bảng danh sách học viên -->
+    <div class="row">
+      <div class="col-12">
+        <h4 class="text-center mb-3 text-primary">DANH SÁCH HỌC VIÊN ĐĂNG KÝ</h4>
+        <div class="table-responsive">
+          <table class="table table-hover" id="tblHocVien">
+            <thead class="table-primary">
+              <tr>
+                <th>STT</th>
+                <th>Họ và Tên</th>
+                <th>Giới tính</th>
+                <th>Số điện thoại</th>
+                <th>Ngày sinh</th>
+                <th>Địa chỉ</th>
+                <th>Khóa học</th>
+                <th>Học phí</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Hoàng Lâm</td>
+                <td>Nam</td>
+                <td>090088888</td>
+                <td>20/03/2010</td>
+                <td>123 Nguyễn Du, P5 Gò Vấp, TP.HCM</td>
+                <td>6 tuần</td>
+                <td>8.000.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐĂNG KÝ -->
+  <div class="modal" id="myModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header text-bg-dark">
+          <h5 class="modal-title">THÔNG TIN HỌC VIÊN</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="frmHocVien" novalidate>
+
+            <!-- Họ và tên -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="hoTen" class="form-label">Họ và tên</label></div>
+              <div class="col-9">
+                <input type="text" class="form-control" id="hoTen" placeholder="VD: Nguyễn Văn A" required>
+              </div>
+              <div class="invalid-feedback">Họ tên không được bỏ trống và phải từ 2 từ trở lên.</div>
+            </div>
+
+            <!-- Số điện thoại -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="dienThoai" class="form-label">SĐT</label></div>
+              <div class="col-9">
+                <input type="tel" class="form-control" id="dienThoai" placeholder="123-4567890" required>
+              </div>
+              <div class="invalid-feedback">Nhập đúng dạng 3 số - 7 số (VD: 123-4567890)</div>
+            </div>
+
+            <!-- Ngày sinh -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="ngaySinh" class="form-label">Ngày sinh</label></div>
+              <div class="col-9"><input type="date" class="form-control" id="ngaySinh" required></div>
+              <div class="invalid-feedback">Tuổi phải >15 và <18.</div>
+            </div>
+
+            <!-- Địa chỉ -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="diaChi" class="form-label">Địa chỉ</label></div>
+              <div class="col-9">
+                <input type="text" class="form-control" id="diaChi" placeholder="Số nhà, đường, phường/xã, quận/huyện, TP..." required>
+              </div>
+              <div class="invalid-feedback">Vui lòng nhập đầy đủ địa chỉ.</div>
+            </div>
+
+            <!-- Khóa học -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="khoaHoc" class="form-label">Khóa học</label></div>
+              <div class="col-9">
+                <select id="khoaHoc" class="form-select" required>
+                  <option value="" selected disabled>-- Chọn khóa học --</option>
+                  <option data-fee="5000000">2 tuần</option>
+                  <option data-fee="8000000">4 tuần</option>
+                  <option data-fee="9000000">6 tuần</option>
+                </select>
+              </div>
+              <div class="invalid-feedback">Hãy chọn khóa học.</div>
+            </div>
+
+            <!-- Học phí -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="hocPhi" class="form-label">Học phí</label></div>
+              <div class="col-9">
+                <div class="input-group">
+                  <input type="text" class="form-control" id="hocPhi" readonly placeholder="—">
+                  <span class="input-group-text">VND</span>
+                </div>
+              </div>
+              <div class="invalid-feedback">Học phí tự động hiển thị theo khóa học.</div>
+            </div>
+
+            <!-- Ảnh đại diện -->
+            <div class="mb-3 row">
+              <div class="col-3"><label for="anhDaiDien" class="form-label">Ảnh đại diện</label></div>
+              <div class="col-9"><input type="file" class="form-control" id="anhDaiDien" accept=".jpg,.jpeg,.png,.gif"></div>
+              <div class="invalid-feedback">Chỉ chấp nhận file .jpg, .png, .gif</div>
+            </div>
+
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" form="frmHocVien" class="btn btn-success" id="btnLuu">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT JQUERY -->
+  <script>
+  $(function () {
+    const fmtVND = v => Number(v).toLocaleString('vi-VN');
+
+    $('#khoaHoc').on('change', function () {
+      const fee = $(this).find('option:selected').data('fee');
+      $('#hocPhi').val(fee ? fmtVND(fee) : '');
+      setInvalid($('#hocPhi'), !fee);
+    });
+
+    function setInvalid($el, bad) {
+      $el.toggleClass('is-invalid', !!bad);
+      $el.closest('.row').find('.invalid-feedback').toggleClass('d-block', !!bad);
+    }
+
+    function validName() {
+      const $i = $('#hoTen');
+      const v = $i.val().trim();
+      const words = v.split(/\s+/).filter(Boolean);
+      const ok = v && words.length >= 2 && words.every(w => /^[A-ZÀ-Ỹ]/u.test(w));
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validPhone() {
+      const $i = $('#dienThoai');
+      const ok = /^\d{3}-\d{7}$/.test($i.val().trim());
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validBirth() {
+      const $i = $('#ngaySinh');
+      const v = $i.val();
+      let ok = false;
+      if (v) {
+        const d = new Date(v), t = new Date();
+        let age = t.getFullYear() - d.getFullYear();
+        const m = t.getMonth() - d.getMonth();
+        if (m < 0 || (m === 0 && t.getDate() < d.getDate())) age--;
+        ok = age > 15 && age < 18;
+      }
+      setInvalid($i, !ok); return ok;
+    }
+
+    function validCourse() {
+      const $k = $('#khoaHoc');
+      const fee = $k.find('option:selected').data('fee');
+      const ok = !!$k.val() && !!fee;
+      setInvalid($k, !ok);
+      setInvalid($('#hocPhi'), !fee);
+      return ok;
+    }
+
+    function validAvatar() {
+      const $i = $('#anhDaiDien'), f = $i[0].files[0];
+      let ok = true;
+      if (f) ok = /image\/(jpeg|png|gif)/.test(f.type) || /\.(jpe?g|png|gif)$/i.test(f.name);
+      setInvalid($i, !ok);
+      return ok;
+    }
+
+    // Re-validate
+    $('#hoTen').on('blur', validName);
+    $('#dienThoai').on('blur', validPhone);
+    $('#ngaySinh').on('change', validBirth);
+    $('#anhDaiDien').on('change', validAvatar);
+
+    // Submit
+    $('#frmHocVien').on('submit', function (e) {
+      e.preventDefault();
+
+      const ok = [validName(), validPhone(), validBirth(), validCourse(), validAvatar()].every(Boolean);
+      if (!ok) return;
+
+      const hoTen  = $('#hoTen').val().trim();
+      const sdt    = $('#dienThoai').val().trim();
+      const ngay   = $('#ngaySinh').val();
+      const diaChi = $('#diaChi').val().trim();
+      const khoa   = $('#khoaHoc option:selected').text();
+      const hocPhi = $('#khoaHoc option:selected').data('fee');
+
+      const $tbody = $('#tblHocVien tbody');
+      const stt = $tbody.children().length + 1;
+
+      $tbody.append(`
+        <tr>
+          <td>${stt}</td>
+          <td>${hoTen}</td>
+          <td>-</td>
+          <td>${sdt}</td>
+          <td>${ngay}</td>
+          <td>${diaChi}</td>
+          <td>${khoa}</td>
+          <td>${fmtVND(hocPhi)}</td>
+        </tr>
+      `);
+
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('myModal'));
+      modal.hide();
+
+      e.target.reset();
+      $('#hocPhi').val('');
+      $(e.target).find('.is-invalid').removeClass('is-invalid');
+      $(e.target).find('.invalid-feedback').removeClass('d-block');
+    });
+  });
+  </script>
+</body>
+</html>

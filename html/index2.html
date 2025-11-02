@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <script src="../js/bootstrap.js"></script>
+    <script src="../js/jquery-3.7.1.min (1).js"></script>
+    <script>
+      
+    </script>
+
+
+</head>
+<body>
+    <div class="container border border-1">
+        <div class="row">
+            <div class="col-12">
+                <img src="../img/website.png" alt="" class="w-100">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="" data-bs-toggle="modal" data-bs-target="#myModal">Đăng kí</a></li>
+            </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div
+                    class="table-responsive"
+                >
+                    <table
+                        class="table table-bordered"
+                    >
+                        <thead>
+                            <tr>
+                                <th scope="col">STT</th>
+                                <th scope="col">Họ và tên</th>
+                                <th scope="col">Giới tính</th>
+                                <th scope="col">Số điện thoại</th>
+                                <th scope="col">Ngày sinh</th>
+                                <th scope="col">Địa chỉ</th>
+                                <th scope="col">Khóa học </th>
+                                <th scope="col">Học phí</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="">
+                                <td>1</td>
+                                <td>Hoàng Lâm</td>
+                                <td>Nam</td>
+                                <td>0900000000</td>
+                                <td>20/3/2010</td>
+                                <td>gò vấp</td>
+                                <td>6 tuần</td>
+                                <td>8 triệu</td>
+                            </tr>
+                     
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!--Modal-->
+    <div class="modal" id="myModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1>Thông tin sinh viên</h1>
+                    <button type="button" class="btn-close" data-bs-dimiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mt-2">
+                        <div class="col-3">
+                            <label for="">Ho tên</label>
+                        </div>
+                        <div class="col-9">
+                             <input type="text" name="txtten" id="txtten" class="form-control">
+                        </div>
+                    <div class="row mt-2">
+                        <div class="col-3">
+                            <label for="">Năm sinh</label>
+                        </div>
+                        <div class="col-9">
+                             <input type="date" name="txtns" id="txtns" class="form-control">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger" data-bs-dimiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
